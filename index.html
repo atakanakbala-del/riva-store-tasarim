@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIVA STORE — Mobilya, Elektronik, Petshop & Yaşam Koleksiyonu</title>
+  <meta name="description" content="Modern yaşam alanları için seçkin mobilya, akıllı elektronik, premium petshop ve avantajlı mutfak setleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 1. SLIM ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-items">
+        <span class="announcement-item">
+          <span class="announcement-dot"></span>
+          2.500 TL Üzeri Ücretsiz Kargo
+        </span>
+        <span class="announcement-item">
+          <span class="announcement-dot"></span>
+          12 Aya Varan Taksit İmkanı
+        </span>
+        <span class="announcement-item">
+          <span class="announcement-dot"></span>
+          İlk Siparişe Özel %10 İndirim Kodu: <strong>HOSGELDIN10</strong>
+        </span>
+      </div>
+      <div class="announcement-links">
+        <a href="#bundles">Set Avantajları</a>
+        <a href="#footer">Sipariş Takibi</a>
+        <a href="#footer">Müşteri Desteği</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY GLASS HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Menüyü Aç">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a href="#" class="brand-logo" aria-label="RIVA Store Ana Sayfa">
+          <span class="brand-monogram">R</span>
+          <span class="brand-wordmark">
+            <span class="brand-name">RIVA</span>
+            <span class="brand-tagline">Home & Living</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Desktop Live Search -->
+      <div class="search-wrap" id="desktopSearchWrap">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Mobilya, ısıtıcı, kedi maması veya set ara..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" aria-label="Aramayı temizle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <button class="icon-action" id="openAccountToast" aria-label="Hesabım">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="icon-action-label">Hesabım</span>
+        </button>
+
+        <button class="icon-action" id="openFavDrawer" aria-label="Favorilerim">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="icon-action-label">Favoriler</span>
+          <span class="action-badge" id="favCount" hidden>0</span>
+        </button>
+
+        <button class="icon-action icon-action--cart" id="openCartDrawer" aria-label="Sepetim">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="icon-action-label">Sepetim</span>
+          <span class="action-badge tnum" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Input -->
+    <div class="mobile-search-bar">
+      <div class="search-box">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="mobileSearchInput" class="search-input" placeholder="Ürün veya kategori ara..." />
+      </div>
+    </div>
+
+    <!-- Clean Category Navigation Strip -->
+    <nav class="category-nav" aria-label="Ana Kategoriler">
+      <div class="container">
+        <div class="category-nav-list">
+          <div class="nav-links-group">
+            <a href="#koleksiyon" class="cat-nav-link active" data-cat-jump="all">Tüm Koleksiyon</a>
+            <a href="#koleksiyon" class="cat-nav-link" data-cat-jump="mobilya">Mobilya & Dekorasyon</a>
+            <a href="#koleksiyon" class="cat-nav-link" data-cat-jump="elektronik">Elektronik & İklimlendirme</a>
+            <a href="#koleksiyon" class="cat-nav-link" data-cat-jump="petshop">Petshop</a>
+            <a href="#koleksiyon" class="cat-nav-link" data-cat-jump="kisisel">Kişisel Bakım</a>
+            <a href="#bundles" class="cat-nav-link">Setli Ürünler</a>
+            <a href="#populer" class="cat-nav-link">Anne & Bebek</a>
+          </div>
+          <a href="#koleksiyon" class="cat-nav-link cat-nav-link--accent" data-cat-jump="firsat">Sezon Fırsatları</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 3. EDITORIAL BENTO HERO (Replaces 3 stacked cluttered holiday banners) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-bento">
+          <!-- Primary Interactive Hero -->
+          <div class="hero-primary" id="heroPrimary">
+            <img
+              src="assets/prod-vanity.jpg"
+              alt="Modern minimal mobilya koleksiyonu"
+              class="hero-slide-img"
+              id="heroMainImg"
+            />
+            <div class="hero-scrim"></div>
+
+            <!-- Interactive Pillar Switcher -->
+            <div class="hero-switcher" role="tablist" aria-label="Koleksiyon Vitrini">
+              <button class="hero-pill active" data-slide="0" role="tab" aria-selected="true">Mobilya</button>
+              <button class="hero-pill" data-slide="1" role="tab" aria-selected="false">Elektronik</button>
+              <button class="hero-pill" data-slide="2" role="tab" aria-selected="false">Petshop</button>
+            </div>
+
+            <div class="hero-content">
+              <span class="hero-eyebrow" id="heroEyebrow">Yeni Sezon Seçkisi</span>
+              <h1 class="hero-title" id="heroTitle">Yaşam Alanınıza Zamansız Zarafet</h1>
+              <p class="hero-subtitle" id="heroSubtitle">
+                Doğal meşe dokular, fonksiyonel antre dolapları ve modern makyaj masalarıyla evinizi yeniden keşfedin.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#koleksiyon" class="btn btn-primary" id="heroPrimaryCta" data-cat-jump="mobilya">
+                  Koleksiyonu Keşfet
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </a>
+                <a href="#bundles" class="btn btn-glass">Set Fırsatları</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Curated Bento Stack -->
+          <div class="hero-stack">
+            <a href="#koleksiyon" class="hero-card" data-cat-jump="elektronik">
+              <img src="assets/prod-hairdryer.jpg" alt="Akıllı elektronik ve kişisel bakım teknolojileri" />
+              <div class="hero-card-body">
+                <span class="hero-card-tag">Akıllı Teknoloji</span>
+                <h2 class="hero-card-title">Elektronik &amp; İklimlendirme</h2>
+                <span class="hero-card-link">
+                  Ürünleri İncele
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+
+            <a href="#koleksiyon" class="hero-card" data-cat-jump="petshop">
+              <img src="assets/prod-petfood.jpg" alt="Premium petshop ürünleri" />
+              <div class="hero-card-body">
+                <span class="hero-card-tag">Sevimli Dostlarınız İçin</span>
+                <h2 class="hero-card-title">Petshop Seçkisi &amp; Çoklu Paketler</h2>
+                <span class="hero-card-link">
+                  Avantajları Gör
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MINIMALIST TRUST STRIP -->
+    <section class="trust-section" aria-label="Alışveriş Avantajları">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">12 Taksit İmkanı</div>
+              <div class="trust-sub">Tüm kartlara özel</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">%100 Güvenli Ödeme</div>
+              <div class="trust-sub">256-Bit SSL koruma</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 18H3c-.6 0-1-.4-1-1V7c0-.6.4-1 1-1h10c.6 0 1 .4 1 1v11" />
+                <path d="M14 9h4l4 4v4c0 .6-.4 1-1 1h-2" />
+                <circle cx="7" cy="18" r="2" />
+                <circle cx="17" cy="18" r="2" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Aynı Gün Kargo</div>
+              <div class="trust-sub">15:00'e kadar sipariş</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Koşulsuz İade</div>
+              <div class="trust-sub">14 gün kolay iade</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Ücretsiz Kargo</div>
+              <div class="trust-sub">2.500 TL ve üzeri</div>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Uzman Destek</div>
+              <div class="trust-sub">Haftanın 7 günü</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POPÜLER KATEGORİLER -->
+    <section class="section" id="populer">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Küratörlü Seçim</div>
+            <h2 class="section-title">Popüler Kategoriler</h2>
+          </div>
+          <a href="#koleksiyon" class="section-link" data-cat-jump="all">
+            Tümünü Görüntüle
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="categories-grid">
+          <a href="#koleksiyon" class="category-card" data-cat-jump="elektronik">
+            <div class="category-thumb">
+              <img src="assets/prod-heater.jpg" alt="Isıtma ve Soğutma" loading="lazy" />
+            </div>
+            <div class="category-name">Isıtma &amp; Soğutma</div>
+            <div class="category-count">48 Ürün</div>
+          </a>
+
+          <a href="#koleksiyon" class="category-card" data-cat-jump="mobilya">
+            <div class="category-thumb">
+              <img src="assets/prod-cabinet.jpg" alt="Mobilya ve Dekorasyon" loading="lazy" />
+            </div>
+            <div class="category-name">Mobilya</div>
+            <div class="category-count">124 Ürün</div>
+          </a>
+
+          <a href="#koleksiyon" class="category-card" data-cat-jump="elektronik">
+            <div class="category-thumb">
+              <img src="assets/prod-humidifier.jpg" alt="Ev ve Yaşam İklimi" loading="lazy" />
+            </div>
+            <div class="category-name">Ev &amp; Yaşam</div>
+            <div class="category-count">62 Ürün</div>
+          </a>
+
+          <a href="#koleksiyon" class="category-card" data-cat-jump="kisisel">
+            <div class="category-thumb">
+              <img src="assets/prod-hairdryer.jpg" alt="Kişisel Bakım" loading="lazy" />
+            </div>
+            <div class="category-name">Kişisel Bakım</div>
+            <div class="category-count">85 Ürün</div>
+          </a>
+
+          <a href="#koleksiyon" class="category-card" data-cat-jump="petshop">
+            <div class="category-thumb">
+              <img src="assets/prod-petfood.jpg" alt="Petshop Ürünleri" loading="lazy" />
+            </div>
+            <div class="category-name">Petshop</div>
+            <div class="category-count">190 Ürün</div>
+          </a>
+
+          <a href="#bundles" class="category-card">
+            <div class="category-thumb">
+              <img src="assets/prod-cookware.jpg" alt="Mutfak ve Setli Ürünler" loading="lazy" />
+            </div>
+            <div class="category-name">Mutfak &amp; Setler</div>
+            <div class="category-count">54 Ürün</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MAIN INTERACTIVE PRODUCT SHOWCASE -->
+    <section class="section" id="koleksiyon">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Öne Çıkanlar</div>
+            <h2 class="section-title">Özenle Seçilmiş Koleksiyon</h2>
+          </div>
+          <div class="section-eyebrow" id="productCountLabel" style="color: var(--ink-muted); margin-bottom: 6px;">9 Ürün Listeleniyor</div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Ürün Kategorileri">
+            <button class="filter-tab active" data-filter="all">Tümü</button>
+            <button class="filter-tab" data-filter="mobilya">Mobilya &amp; Dekorasyon</button>
+            <button class="filter-tab" data-filter="elektronik">Elektronik &amp; İklim</button>
+            <button class="filter-tab" data-filter="petshop">Petshop Çok Satanlar</button>
+            <button class="filter-tab" data-filter="setler">Setli Ürünler</button>
+            <button class="filter-tab" data-filter="kisisel">Kişisel Bakım</button>
+            <button class="filter-tab" data-filter="firsat">İndirimli Fırsatlar</button>
+          </div>
+
+          <select class="sort-select" id="sortSelect" aria-label="Sıralama">
+            <option value="featured">Önerilen Sıralama</option>
+            <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+            <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            <option value="rating">En Yüksek Puanlı</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CURATED EDITORIAL LOOKBOOK TRIO -->
+    <section class="section">
+      <div class="container">
+        <div class="lookbook-grid">
+          <a href="#koleksiyon" class="lookbook-card" data-cat-jump="mobilya">
+            <img src="assets/prod-cabinet.jpg" alt="Antre ve Giriş Çözümleri" loading="lazy" />
+            <div class="lookbook-body">
+              <div class="lookbook-label">Antre &amp; Depolama</div>
+              <h3 class="lookbook-title">Ferah Giriş Alanları İçin Modüler Dolaplar</h3>
+              <span class="lookbook-cta">Koleksiyonu Gör →</span>
+            </div>
+          </a>
+
+          <a href="#koleksiyon" class="lookbook-card" data-cat-jump="mobilya">
+            <img src="assets/prod-vanity.jpg" alt="Yatak Odası ve Makyaj Köşesi" loading="lazy" />
+            <div class="lookbook-body">
+              <div class="lookbook-label">Yatak Odası</div>
+              <h3 class="lookbook-title">Aynalı Makyaj Masası &amp; Kadife Puf Uyumu</h3>
+              <span class="lookbook-cta">Tasarımı İncele →</span>
+            </div>
+          </a>
+
+          <a href="#koleksiyon" class="lookbook-card" data-cat-jump="elektronik">
+            <img src="assets/prod-humidifier.jpg" alt="Sağlıklı Ev İklimi" loading="lazy" />
+            <div class="lookbook-body">
+              <div class="lookbook-label">Akıllı Ev Konforu</div>
+              <h3 class="lookbook-title">Sessiz İklimlendirme &amp; Hava Nemlendirme</h3>
+              <span class="lookbook-cta">Teknolojileri Keşfet →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SETLİ ÜRÜNLER SPOTLIGHT -->
+    <section class="section bundle-section" id="bundles">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Birlikte Daha Avantajlı</div>
+            <h2 class="section-title">Özel Setli Ürünler</h2>
+          </div>
+          <a href="#koleksiyon" class="section-link" data-cat-jump="setler">
+            Tüm Setleri Gör →
+          </a>
+        </div>
+
+        <div class="bundle-grid">
+          <article class="bundle-card">
+            <div class="bundle-img-wrap">
+              <img src="assets/prod-cookware.jpg" alt="7 Parça Krem Seramik Granit Tencere Seti" loading="lazy" />
+            </div>
+            <div class="bundle-content">
+              <span class="bundle-pill">Set Avantajı • %22 Tasarruf</span>
+              <h3 class="bundle-title">Aura 7 Parça Seramik &amp; Granit Tencere Seti</h3>
+              <p class="bundle-desc">
+                Isıyı eşit dağıtan dövme alüminyum gövde, şampanya rengi ergonomik kulplar ve çizilmeye dayanıklı mat krem kaplama.
+              </p>
+              <div class="bundle-footer">
+                <div>
+                  <div class="price-row">
+                    <span class="price-current tnum">4.890,00 ₺</span>
+                    <span class="price-old tnum">6.250,00 ₺</span>
+                  </div>
+                  <div class="price-installment">12 x 407,50 ₺ Taksit</div>
+                </div>
+                <button class="btn btn-dark" onclick="window.addToCartById(8)">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bundle-card">
+            <div class="bundle-img-wrap">
+              <img src="assets/prod-blender.jpg" alt="1500W Pro Paslanmaz Çelik El Blender Seti" loading="lazy" />
+            </div>
+            <div class="bundle-content">
+              <span class="bundle-pill">Çok Satan Set • 2 Yıl Garanti</span>
+              <h3 class="bundle-title">ChefPro 1500W Paslanmaz El Blender Seti</h3>
+              <p class="bundle-desc">
+                4 kanatlı titanyum bıçak, 1.5L cam doğrayıcı hazne, paslanmaz çırpıcı ve kademesiz turbo hız kontrolü bir arada.
+              </p>
+              <div class="bundle-footer">
+                <div>
+                  <div class="price-row">
+                    <span class="price-current tnum">2.490,00 ₺</span>
+                    <span class="price-old tnum">3.190,00 ₺</span>
+                  </div>
+                  <div class="price-installment">12 x 207,50 ₺ Taksit</div>
+                </div>
+                <button class="btn btn-dark" onclick="window.addToCartById(9)">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. REFINED NEWSLETTER BANNER -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div>
+            <div class="section-eyebrow" style="color: #F0D2A2;">E-Bülten Kulübü</div>
+            <h2 class="newsletter-title">Yeni Koleksiyon ve Özel Fırsatlardan İlk Siz Haberdar Olun</h2>
+            <p class="newsletter-text">
+              Üyelerimize özel sezon indirimleri, stok yenileme bildirimleri ve ilk siparişinizde geçerli %10 hoş geldin kuponu.
+            </p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletterForm">
+              <input
+                type="email"
+                id="newsletterEmail"
+                class="newsletter-input"
+                placeholder="E-posta adresinizi yazın..."
+                required
+              />
+              <button type="submit" class="newsletter-submit">Abone Ol</button>
+            </form>
+            <p class="newsletter-note">İstediğiniz zaman tek tıkla abonelikten ayrılabilirsiniz. KVKK uyumludur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. CLEAN MULTI-COLUMN FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#" class="brand-logo">
+            <span class="brand-monogram">R</span>
+            <span class="brand-wordmark">
+              <span class="brand-name">RIVA</span>
+              <span class="brand-tagline">Home &amp; Living</span>
+            </span>
+          </a>
+          <p class="footer-about">
+            Evinizin her köşesi için estetik mobilyalar, akıllı yaşam teknolojileri ve güvenilir petshop ürünlerini seçkin bir alışveriş deneyimiyle sunuyoruz.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                <path d="m10 15 5-3-5-3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <button class="footer-col-title" type="button">
+            <span>Kurumsal</span>
+            <svg class="footer-col-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="footer-links">
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Mağazalarımız</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="#">Kurumsal Satış</a></li>
+            <li><a href="#">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button class="footer-col-title" type="button">
+            <span>Müşteri İlişkileri</span>
+            <svg class="footer-col-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="footer-links">
+            <li><a href="#">Sipariş Takibi</a></li>
+            <li><a href="#">İade ve Değişim Koşulları</a></li>
+            <li><a href="#">Kargo &amp; Teslimat</a></li>
+            <li><a href="#">Garanti &amp; Servis</a></li>
+            <li><a href="#">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button class="footer-col-title" type="button">
+            <span>Kategoriler</span>
+            <svg class="footer-col-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="footer-links">
+            <li><a href="#koleksiyon" data-cat-jump="mobilya">Mobilya &amp; Dekorasyon</a></li>
+            <li><a href="#koleksiyon" data-cat-jump="elektronik">Elektronik &amp; İklim</a></li>
+            <li><a href="#koleksiyon" data-cat-jump="petshop">Petshop Ürünleri</a></li>
+            <li><a href="#bundles">Avantajlı Setler</a></li>
+            <li><a href="#koleksiyon" data-cat-jump="kisisel">Kişisel Bakım</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <button class="footer-col-title" type="button">
+            <span>Güvenli Alışveriş</span>
+            <svg class="footer-col-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <ul class="footer-links">
+            <li><a href="#">Mesafeli Satış Sözleşmesi</a></li>
+            <li><a href="#">KVKK Aydınlatma Metni</a></li>
+            <li><a href="#">Çerez Politikası</a></li>
+            <li><a href="#">Ödeme Seçenekleri</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 RIVA Store. Tüm hakları saklıdır.</div>
+        <div class="payment-pills">
+          <span class="payment-pill">VISA</span>
+          <span class="payment-pill">MASTERCARD</span>
+          <span class="payment-pill">TROY</span>
+          <span class="payment-pill">3D SECURE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY BACKDROP -->
+  <div class="overlay-backdrop" id="backdrop"></div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <aside class="drawer drawer--left" id="mobileMenuDrawer" aria-label="Mobil Menü">
+    <div class="drawer-header">
+      <span class="brand-name">RIVA Menü</span>
+      <button class="close-btn" data-close-all aria-label="Kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="mobile-nav-list">
+        <a href="#koleksiyon" class="mobile-nav-link" data-cat-jump="all">Tüm Koleksiyon <span>→</span></a>
+        <a href="#koleksiyon" class="mobile-nav-link" data-cat-jump="mobilya">Mobilya &amp; Dekorasyon <span>→</span></a>
+        <a href="#koleksiyon" class="mobile-nav-link" data-cat-jump="elektronik">Elektronik &amp; İklimlendirme <span>→</span></a>
+        <a href="#koleksiyon" class="mobile-nav-link" data-cat-jump="petshop">Petshop Ürünleri <span>→</span></a>
+        <a href="#koleksiyon" class="mobile-nav-link" data-cat-jump="kisisel">Kişisel Bakım <span>→</span></a>
+        <a href="#bundles" class="mobile-nav-link" data-close-all>Setli Ürünler <span>→</span></a>
+        <a href="#koleksiyon" class="mobile-nav-link" style="color: var(--brand);" data-cat-jump="firsat">Sezon Fırsatları <span>→</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SHOPPING CART DRAWER -->
+  <aside class="drawer" id="cartDrawer" aria-label="Alışveriş Sepeti">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Sepetim <span id="cartDrawerCount" style="font-family: var(--font-sans); font-size: 14px; color: var(--ink-muted);">(0)</span></h2>
+      <button class="close-btn" data-close-all aria-label="Sepeti Kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter">
+      <div class="shipping-meter-text" id="shippingMeterText">
+        Ücretsiz kargo için <strong>2.500,00 ₺</strong> daha ekleyin.
+      </div>
+      <div class="shipping-meter-bar">
+        <div class="shipping-meter-fill" id="shippingMeterFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartBody"></div>
+
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="İndirim kodu (örn: HOSGELDIN10)" />
+        <button class="coupon-btn" id="applyCouponBtn" type="button">Uygula</button>
+      </div>
+      <div class="summary-row">
+        <span>Ara Toplam</span>
+        <span class="tnum" id="cartSubtotal">0,00 ₺</span>
+      </div>
+      <div class="summary-row" id="discountRow" hidden>
+        <span style="color: var(--success);">Kupon İndirimi (%10)</span>
+        <span class="tnum" style="color: var(--success);" id="cartDiscount">-0,00 ₺</span>
+      </div>
+      <div class="summary-row">
+        <span>Kargo</span>
+        <span class="tnum" id="cartShipping">Ücretsiz</span>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Genel Toplam</span>
+        <span class="tnum" id="cartTotal">0,00 ₺</span>
+      </div>
+      <button class="btn btn-brand" style="width: 100%;" id="checkoutBtn" type="button">
+        Güvenli Ödemeye Geç
+      </button>
+    </div>
+  </aside>
+
+  <!-- FAVORITES DRAWER -->
+  <aside class="drawer" id="favDrawer" aria-label="Favorilerim">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Favorilerim</h2>
+      <button class="close-btn" data-close-all aria-label="Favorileri Kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="favBody"></div>
+  </aside>
+
+  <!-- QUICK VIEW PRODUCT MODAL -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Ürün Hızlı Görünüm">
+    <div id="quickViewContent"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Sepete eklendi</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
